@@ -3,7 +3,7 @@
 
 ## 1. Introduction
 
-This document outlines the requirements for the "Last.fm Dithered Album Art Generator." This project is a command-line application written in Go that fetches the top 100 artists for a given Last.fm user, downloads their album art, processes the images, and generates a simple web page to display the results. The primary purpose is to create a visually interesting, lo-fi collection of album art suitable for e-ink displays or other low-color environments.
+This document outlines the requirements for the "Last.fm Dithered Album Art Generator." This project is a command-line application written in Go that fetches the top 100 albums for a given Last.fm user, downloads their album art, processes the images, and generates a simple web page to display the results. The primary purpose is to create a visually interesting, lo-fi collection of album art suitable for e-ink displays or other low-color environments.
 
 ## 2. Objectives
 
@@ -16,9 +16,8 @@ This document outlines the requirements for the "Last.fm Dithered Album Art Gene
 
 ### 3.1. Last.fm API Integration
 *   The application will take a Last.fm username as a command-line argument.
-*   It will make API calls to the `user.getTopArtists` endpoint of the Last.fm API.
-*   It will fetch the top 100 artists for the specified user.
-*   For each artist, it will fetch their top album using the `artist.getTopAlbums` endpoint.
+*   It will make API calls to the `user.getTopAlbums` endpoint of the Last.fm API.
+*   It will fetch the top 100 albums for the specified user.
 *   It will extract the URL for the album art (in the highest available resolution).
 
 ### 3.2. Image Downloading and Processing
@@ -62,7 +61,7 @@ This document outlines the requirements for the "Last.fm Dithered Album Art Gene
 
 1.  The user obtains a Last.fm API key.
 2.  The user runs the application from the command line, providing their Last.fm username and API key as arguments (e.g., `go run main.go -user=someuser -api_key=somekey`).
-3.  The application prints status updates to the console (e.g., "Fetching top 100 artists for user 'someuser'...", "Processing artist X/100...").
+3.  The application prints status updates to the console (e.g., "Fetching top 100 albums for user 'someuser'...", "Processing album X/100...").
 4.  The application creates an `output/images/` directory.
 5.  As images are downloaded and processed, they are saved into the `output/images/` directory.
 6.  Once all images are processed, the application generates an `output/index.html` file.
@@ -70,7 +69,7 @@ This document outlines the requirements for the "Last.fm Dithered Album Art Gene
 
 ## 7. Future Considerations
 
-*   Allowing users to specify the number of artists to fetch.
+*   Allowing users to specify the number of albums to fetch.
 *   Implementing different dithering algorithms.
 *   Adding support for different image output sizes.
 *   Creating a more sophisticated web page with filtering or search capabilities.
