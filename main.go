@@ -68,7 +68,6 @@ func main() {
 		filename := fmt.Sprintf("%s - %s.png", album.Artist.Name, album.Name)
 		sanitizedFilename := sanitizeFilename(filename)
 		diskPath := filepath.Join(imagesDir, sanitizedFilename)
-		htmlPath := filepath.Join("images", sanitizedFilename)
 
 		f, err := os.Create(diskPath)
 		if err != nil {
@@ -89,7 +88,7 @@ func main() {
 		}{
 			Artist: album.Artist.Name,
 			Name:   album.Name,
-			Image:  filepath.ToSlash(htmlPath),
+			Image:  filepath.ToSlash(filepath.Join("images", sanitizedFilename)),
 		})
 	}
 
