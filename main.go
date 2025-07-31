@@ -23,7 +23,7 @@ const (
 func main() {
 	user := flag.String("user", "", "Last.fm username")
 	apiKey := flag.String("api_key", "", "Last.fm API key")
-	limit := flag.Int("limit", 100, "Number of albums to fetch")
+	limit := flag.Int("limit", 1000, "Number of albums to fetch")
 	flag.Parse()
 
 	if *user == "" || *apiKey == "" {

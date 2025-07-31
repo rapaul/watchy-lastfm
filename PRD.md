@@ -3,7 +3,7 @@
 
 ## 1. Introduction
 
-This document outlines the requirements for the "Last.fm Dithered Album Art Generator." This project is a command-line application written in Go that fetches the top 100 albums for a given Last.fm user, downloads their album art, processes the images, and generates a simple web page to display the results. The primary purpose is to create a visually interesting, lo-fi collection of album art suitable for e-ink displays or other low-color environments.
+This document outlines the requirements for the "Last.fm Dithered Album Art Generator." This project is a command-line application written in Go that fetches the top 1000 albums for a given Last.fm user, downloads their album art, processes the images, and generates a simple web page to display the results. The primary purpose is to create a visually interesting, lo-fi collection of album art suitable for e-ink displays or other low-color environments.
 
 ## 2. Objectives
 
@@ -61,7 +61,7 @@ This document outlines the requirements for the "Last.fm Dithered Album Art Gene
 
 1.  The user obtains a Last.fm API key.
 2.  The user runs the application from the command line, providing their Last.fm username and API key as arguments (e.g., `go run main.go -user=someuser -api_key=somekey`).
-3.  The application prints status updates to the console (e.g., "Fetching top 100 albums for user 'someuser'...", "Processing album X/100...").
+3.  The application prints status updates to the console (e.g., "Fetching top 1000 albums for user 'someuser'...", "Processing album X/1000...").
 4.  The application creates an `output/images/` directory.
 5.  As images are downloaded and processed, they are saved into the `output/images/` directory.
 6.  Once all images are processed, the application generates an `output/index.html` file.
