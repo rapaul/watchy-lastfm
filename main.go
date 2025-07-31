@@ -66,9 +66,11 @@ func main() {
 		img = imageproc.DitherImage(img)
 
 		filename := fmt.Sprintf("%s - %s.png", album.Artist.Name, album.Name)
-		safeFilename := filepath.Join(imagesDir, sanitizeFilename(filename))
+		sanitizedFilename := sanitizeFilename(filename)
+		diskPath := filepath.Join(imagesDir, sanitizedFilename)
+		htmlPath := filepath.Join("images", sanitizedFilename)
 
-		f, err := os.Create(safeFilename)
+		f, err := os.Create(diskPath)
 		if err != nil {
 			fmt.Printf("Error creating image file for %s - %s: %v\n", album.Artist.Name, album.Name, err)
 			continue
@@ -87,7 +89,7 @@ func main() {
 		}{
 			Artist: album.Artist.Name,
 			Name:   album.Name,
-			Image:  filepath.ToSlash(safeFilename),
+			Image:  filepath.ToSlash(htmlPath),
 		})
 	}
 
