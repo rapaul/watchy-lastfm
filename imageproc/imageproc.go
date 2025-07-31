@@ -8,6 +8,7 @@ import (
 
 	"github.com/nfnt/resize"
 	"github.com/makeworld-the-better-one/dither/v2"
+	_ "golang.org/x/image/webp"
 )
 
 func DownloadImage(url string) (image.Image, error) {
