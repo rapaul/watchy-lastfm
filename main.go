@@ -9,6 +9,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/richard-g/watchy-lastfm/lastfm"
 	"github.com/richard-g/watchy-lastfm/imageproc"
@@ -96,7 +97,20 @@ func main() {
 }
 
 func sanitizeFilename(filename string) string {
-	return filename // TODO: Implement proper sanitization
+	// Replace invalid characters with an underscore
+	// A more robust solution could use a library, but this is a good start
+	replacer := strings.NewReplacer(
+		"/", "_",
+		"\\", "_",
+		":", "_",
+		"*", "_",
+		"?", "_",
+		"\"", "_",
+		"<", "_",
+		">", "_",
+		"|", "_",
+	)
+	return replacer.Replace(filename)
 }
 
 func generateHTML(albums []struct {

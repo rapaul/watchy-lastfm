@@ -1,14 +1,17 @@
-
 package imageproc
 
 import (
+	"bytes"
+	"fmt"
 	"image"
 	"image/color"
+	"io"
 	"net/http"
 
-	"github.com/nfnt/resize"
 	"github.com/makeworld-the-better-one/dither/v2"
+	"github.com/nfnt/resize"
 	_ "golang.org/x/image/webp"
+	_ "image/jpeg"
 )
 
 func DownloadImage(url string) (image.Image, error) {
@@ -18,8 +21,16 @@ func DownloadImage(url string) (image.Image, error) {
 	}
 	defer resp.Body.Close()
 
-	img, _, err := image.Decode(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
+		return nil, err
+	}
+
+	img, _, err := image.Decode(bytes.NewReader(body))
+	if err != nil {
+		if err.Error() == "image: unknown format" {
+			return nil, fmt.Errorf("image: unknown format (format: %s)", http.DetectContentType(body))
+		}
 		return nil, err
 	}
 
